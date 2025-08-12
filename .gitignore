@@ -1,0 +1,6 @@
+.conda/
+*.pyc
+TODOs.txt
+.venv
+.pytest_cache
+.txt
