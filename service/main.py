@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 import pickle
 from pathlib import Path
+from service.routers import models
+
 
 APP = FastAPI(
     title="Model Endpoint Microservice",
@@ -8,26 +10,22 @@ APP = FastAPI(
     version="1.0.0",
 )
 
+APP.include_router(models.router)
+
+
 LATEST_MODEL_FILENAME = "model.pkl"
 
 
-def load_classification_model():
-    """Load the classification model which is used for classifiying texts into relevant and not relevant texts.
-
-    Returns:
-        pytorch model: The loaded classification model for text classification.
-    """
-    model_path = Path(__file__).parent / "saved-models" / LATEST_MODEL_FILENAME
-    classification_model = pickle.load(open(str(model_path.absolute()), "rb"))
-
-    return classification_model
+@APP.get("/")
+async def root():
+    return {"message": "Hello Bigger Applications!"}
 
 
 if __name__ == "__main__":
     # define what should happen when the script is run directly^
 
-    print("Loading the latest model...")
-    MODEL = load_classification_model()
+    # print("Loading the latest model...")
+    # MODEL = load_classification_model()
 
     print("Starting the FastAPI application...")
 

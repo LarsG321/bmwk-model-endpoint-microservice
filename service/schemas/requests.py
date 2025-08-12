@@ -11,7 +11,7 @@ class ClassificationRequest(BaseModel):
     model: str
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "text": [
                     {"text": "This is an example text.", "id": "12345"},
